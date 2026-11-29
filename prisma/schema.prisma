@@ -1,0 +1,122 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  name String?
+  emailVerified DateTime?
+  password String?
+  image String?
+  resume Resume[]
+  account Account[]
+  sessions Session[]
+  createdAt DateTime @default(now())
+  @@map("users")
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String  @map("user_id")
+  type               String
+  provider           String
+  providerAccountId  String  @map("provider_account_id")
+  refresh_token      String? @db.Text
+  access_token       String? @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String? @db.Text
+  session_state      String?
+ 
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+ 
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid()) 
+  sessionToken String   @unique @map("session_token") 
+  userId       String   @map("user_id") 
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade) 
+  @@map("sessions") 
+}
+
+model Resume {
+  id Int @id @default(autoincrement())
+  user User @relation(fields:[userId],references:[id],onDelete: Cascade)
+  userId String
+  title String
+  isRemoved Boolean @default(false)
+  professionalSummary String?
+  isPublic Boolean @default(false) @map("is_public")
+  personalInfo PersonalInfo?
+  experiences experience[]
+  educations education[]
+  projects Projects[]
+  skills String[]
+  languages String[]
+  template String @default("minimal-image")
+  accentColor String @default("#F59E0B") 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PersonalInfo {
+  fullName String  @map("full_name")
+  email String 
+  phone String
+  location String
+  linkedin String?
+  website String?
+  profession String
+  image String?
+  resume Resume @relation(fields: [resumeId] , references: [id],onDelete: Cascade)
+  resumeId Int @unique
+}
+
+model experience {
+  id Int @id @default(autoincrement())
+  company String
+  position String
+  description String
+  startDate String @map("start_date")
+  endDate String? @map("end_date")
+  isCurrent Boolean? @map("is_current")
+  resume Resume @relation(fields:[resumeId],references: [id],onDelete: Cascade)
+  resumeId Int  
+}
+
+model education {
+  id Int @id @default(autoincrement())
+institution String
+degree String
+field String
+graduationDate String  @map("graduation_date")
+gpa String
+resume Resume @relation(fields: [resumeId], references: [id],onDelete: Cascade)
+resumeId Int 
+}
+
+model Projects {
+id Int @id @default(autoincrement())
+name String 
+type String
+description String
+resume Resume @relation(fields: [resumeId], references: [id],onDelete: Cascade)
+resumeId Int 
+}

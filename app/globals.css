@@ -10,6 +10,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --animate-glow: animateBg 5s linear infinite;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +24,41 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes row_scroll {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+@keyframes rowReverse {
+  0% {
+    transform: translateX(50%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes animateBg {
+  0% {
+    background-position: 200% 200%;
+  }
+  50% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 200%;
+  }
+}
+
+.rowAnimation {
+  animation: row_scroll 25s ease-in-out infinite alternate;
+}
+
+.rowAnimationReverse {
+  animation: rowReverse 25s ease-in-out infinite alternate;
 }
