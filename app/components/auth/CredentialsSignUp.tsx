@@ -21,7 +21,6 @@ export const CredentialsSignUp = ({
   const [showPwd, setShowPwd] = useState(false);
 
   const isValidated = RegisterObject.safeParse(registerObj);
-  console.log(isValidated.error);
 
   const styles = {
     opacity: `${isSignIn || !isValidated.success ? "0.6" : "1"}`,

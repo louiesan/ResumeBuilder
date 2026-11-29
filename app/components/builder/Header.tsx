@@ -1,7 +1,6 @@
 "use client";
 import { handleUpdateResumePrivacy } from "@/actions/serverAction";
 import { Resume } from "@/app/generated/prisma/client";
-import "dotenv/config";
 import {
   ArrowLeftIcon,
   Download,
@@ -53,11 +52,18 @@ export const Header = ({
       a.remove();
     });
   }
-  function handleCopy() {
-    navigator.clipboard.writeText(
-      `${process.env.APP_URL! || "http://localhost:3000"}/viewer/${resume.id}`,
-    );
-    toast.success("Link Copied to Clipboard!");
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(
+        `${window.location.origin}/viewer/${resume.id}`,
+      );
+      toast.success("Link Copied to Clipboard!");
+    } catch (error) {
+      console.error("Failed to copy resume link:", error);
+      toast.error(
+        "Could not copy the link. Check your browser clipboard permissions.",
+      );
+    }
   }
   return (
     <header

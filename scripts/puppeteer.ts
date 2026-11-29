@@ -15,7 +15,7 @@ export default async function generatePDF(
       width: 1312,
       height: 0,
     });
-    await page.goto(`${process.env.APP_URL}/preview/${resumeId}`, {
+    await page.goto(`${process.env.NEXT_PUBLIC_APP_URL!}/preview/${resumeId}`, {
       waitUntil: "networkidle2",
     });
     await page.evaluate((title) => (document.title = title), title);

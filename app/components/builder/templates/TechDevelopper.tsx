@@ -13,7 +13,7 @@ interface PersonalInfo {
   location?: string;
   linkedin?: string;
   website?: string;
-  image?: string | File | Blob;
+  image?: string;
 }
 
 interface EducationItem {

@@ -13,7 +13,7 @@ interface PersonalInfo {
   location?: string;
   linkedin?: string;
   website?: string;
-  image?: string | File | Blob;
+  image?: string;
 }
 
 interface EducationItem {
@@ -70,20 +70,6 @@ export const ExcessiveTemplate = ({
     );
   };
 
-  const resolveImageSrc = (img?: string | File | Blob): string | null => {
-    if (!img) return null;
-    if (typeof img === "string") return img;
-    if (typeof window !== "undefined") {
-      try {
-        return URL.createObjectURL(img);
-      } catch {
-        return null;
-      }
-    }
-    return null;
-  };
-
-  const imageSource = resolveImageSrc(data?.personalInfo?.image);
   const contactItems = [
     data.personalInfo?.email,
     data.personalInfo?.phone,
