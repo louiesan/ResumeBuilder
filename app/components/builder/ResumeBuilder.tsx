@@ -106,9 +106,6 @@ export const ResumeBuilder = ({
   const isPrjValidated = resumeData.projects?.every(
     (ele) => project.safeParse(ele).success === true,
   );
-  console.log(isPvalidated);
-  console.log(isExpValidated);
-  console.log(resumeData);
 
   function handleNext() {
     if (activeIndex === sections.length - 1) return;

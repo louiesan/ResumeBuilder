@@ -25,10 +25,12 @@ export type ActionResponse<T = any> =
 
 export const SignInWGgl = async () => {
   await signIn("google");
+  toast.success("Signed in with Google successfully!");
 };
 
 export const SignInWGtb = async () => {
   await signIn("github");
+  toast.success("Signed in with GitHub successfully!");
 };
 
 export const SignInWCr = async (credentials: TSignInObject) => {
@@ -54,6 +56,8 @@ export const SignInWCr = async (credentials: TSignInObject) => {
       password: credentials.password,
       redirect: false,
     });
+
+    toast.success("Signed in with credentials successfully!");
     redirect("/myDashboard");
   } catch (err) {
     if (err instanceof Error && err.message.includes("NEXT_REDIRECT")) {
@@ -70,6 +74,7 @@ export const SignInWCr = async (credentials: TSignInObject) => {
     }
 
     console.error(err);
+    toast.error("An unexpected error occurred during sign-in.");
     throw new Error("An unexpected error occurred.");
   }
 };
@@ -103,6 +108,7 @@ export const handleCreateResume = async (title: string, userId: string) => {
       userId: userId,
     },
   });
+  toast.success("Resume created successfully!");
   redirect(`/myDashboard/builder/${resume.id}`);
 };
 export const handleDeleteResume = async (resumeId: number) => {

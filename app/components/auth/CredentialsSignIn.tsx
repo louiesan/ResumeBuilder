@@ -29,9 +29,9 @@ export const CredentialsSignIn = ({
 
   async function handleSignIn() {
     setError("");
+    loadingAction(true);
+    setIsLoading(true);
     try {
-      loadingAction(true);
-      setIsLoading(true);
       await SignInWCr(SignObj);
     } catch (err) {
       console.error(err);
