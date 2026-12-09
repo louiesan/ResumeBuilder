@@ -49,7 +49,7 @@ export const ResumePreview = ({ data }: { data: any }) => {
     }
   }
   return (
-    <div className="block w-full h-full bg-white drop-shadow-lg drop-shadow-gray-600/40 ">
+    <div className="hidden lg:block w-full h-full bg-white drop-shadow-lg drop-shadow-gray-600/40 ">
       {selectTemplate()}
     </div>
   );
